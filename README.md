@@ -101,7 +101,7 @@ GROUP BY artist
 ORDER BY 2 DESC;
 ```
 ### Medium Level
-1. Calculate the average danceability of tracks in each album.
+6. Calculate the average danceability of tracks in each album.
 ```SQL
 SELECT album,
 avg(danceability) as avg_danceability
@@ -109,7 +109,7 @@ FROM Spotify
 GROUP BY 1
 ORDER BY 2 DESC;
 ```
-2. Find the top 5 tracks with the highest energy values.
+7. Find the top 5 tracks with the highest energy values.
 ```SQL
 SELECT track,
 MAX(energy)
@@ -118,7 +118,7 @@ GROUP BY 1
 ORDER BY 2 DESC
 LIMIT 5
 ```
-3. List all tracks along with their views and likes where `official_video = TRUE`.
+8. List all tracks along with their views and likes where `official_video = TRUE`.
 ```SQL
 SELECT track,
 	SUM(views) as total_views,
@@ -128,7 +128,7 @@ WHERE  official_video = 'true'
 GROUP BY 1
 ORDER BY 2 DESC;
 ```
-4. For each album, calculate the total views of all associated tracks.
+9. For each album, calculate the total views of all associated tracks.
 ```SQL
 SELECT album,
 	   track,
@@ -137,7 +137,7 @@ FROM Spotify
 GROUP BY 1, 2
 ORDER BY 3 DESC;
 ```
-5. Retrieve the track names that have been streamed on Spotify more than YouTube.
+10. Retrieve the track names that have been streamed on Spotify more than YouTube.
 ```SQL
 SELECT * FROM
 (SELECT track,
@@ -153,7 +153,7 @@ WHERE
 	streamed_on_youtube <> 0
 ```
 ### Advanced Level
-1. Find the top 3 most-viewed tracks for each artist using window functions.
+11. Find the top 3 most-viewed tracks for each artist using window functions.
 ```SQL
 WITH ranking_artist
 AS
@@ -169,7 +169,7 @@ ORDER BY 1,3 DESC
 SELECT * FROM ranking_artist
 WHERE RANK <= 3
 ```
-2. Write a query to find tracks where the liveness score is above the average.
+12. Write a query to find tracks where the liveness score is above the average.
 ```SQL
 SELECT
 	track,
@@ -178,7 +178,7 @@ SELECT
 FROM spotify
 WHERE liveness > (SELECT AVG(liveness) FROM spotify)
 ```
-3. **Use a `WITH` clause to calculate the difference between the highest and lowest energy values for tracks in each album.**
+13. **Use a `WITH` clause to calculate the difference between the highest and lowest energy values for tracks in each album.**
 ```sql
 WITH cte
 AS
@@ -195,7 +195,7 @@ SELECT
 FROM cte
 ORDER BY 2 DESC
 ```
-4. Find tracks where the energy-to-liveness ratio is greater than 1.2.
+14. Find tracks where the energy-to-liveness ratio is greater than 1.2.
 ```SQL
 SELECT 
     track,
@@ -209,7 +209,7 @@ WHERE
     AND (energy / liveness) > 1.2;
 
 ```
-5. Calculate the cumulative sum of likes for tracks ordered by the number of views, using window functions.
+15. Calculate the cumulative sum of likes for tracks ordered by the number of views, using window functions.
 ```SQL
 SELECT 
     track,
